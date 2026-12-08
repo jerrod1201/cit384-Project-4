@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CIT-384 Project 3 - DevTools Evidence Guide</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.5in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #29364a;
+      font: 10pt Arial, Helvetica, sans-serif;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      height: 10in;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    @page tall-pair {
+      size: 8.5in 16in;
+      margin: 0.5in;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.18in;
+      color: #52657b;
+      font-size: 8pt;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 0.12in;
+      color: #26364b;
+      font-size: 24pt;
+    }
+
+    h2 {
+      margin: 0 0 0.08in;
+      color: #26364b;
+      font-size: 17pt;
+    }
+
+    .subtitle {
+      margin: 0 0 0.18in;
+      color: #667085;
+      font-size: 10pt;
+    }
+
+    .rule {
+      border: 0;
+      border-top: 1px solid #c8d0d8;
+      margin: 0 0 0.18in;
+    }
+
+    .cards {
+      display: grid;
+      flex: 1;
+      gap: 0.12in;
+      min-height: 0;
+    }
+
+    .cards.one {
+      grid-template-rows: 1fr;
+    }
+
+    .cards.two {
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .cards.three {
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0.14in;
+      border: 1px solid #c3ccd5;
+      border-radius: 6px;
+      background: #fbfcfd;
+    }
+
+    .card h3 {
+      margin: 0 0 0.08in;
+      color: #31516c;
+      font-size: 11pt;
+    }
+
+    .card p {
+      margin: 0 0 0.06in;
+      line-height: 1.3;
+    }
+
+    .capture {
+      color: #526071;
+      font-size: 9pt;
+    }
+
+    .filename {
+      color: #667085;
+      font-size: 8pt;
+      overflow-wrap: anywhere;
+    }
+
+    .screenshot {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0.06in auto;
+      border: 1px solid #d2d8de;
+      object-fit: contain;
+    }
+
+    .cards.one .screenshot {
+      max-height: 5.5in;
+    }
+
+    .cards.two .screenshot {
+      max-height: 3.1in;
+    }
+
+    .cards.three .screenshot {
+      max-height: 1.55in;
+    }
+
+    .dual-evidence {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      flex: 1;
+      gap: 0.06in;
+      min-height: 0;
+      margin-top: 0.06in;
+    }
+
+    .dual-evidence figure {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin: 0;
+      color: #526071;
+      font-size: 8pt;
+    }
+
+    .dual-evidence img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border: 1px solid #d2d8de;
+      object-fit: contain;
+    }
+
+    .image-page .card {
+      padding: 0.08in;
+    }
+
+    .image-page .screenshot {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 6.3in;
+      margin: auto;
+    }
+
+    .tall-pair {
+      page: tall-pair;
+      height: 15in;
+    }
+
+    .tall-pair .dual-evidence {
+      gap: 0.12in;
+    }
+
+    .tall-pair .dual-evidence figure {
+      align-items: center;
+    }
+
+    .tall-pair .dual-evidence img {
+      width: 100%;
+      height: auto;
+      max-height: 5.4in;
+      object-fit: contain;
+    }
+
+    .intro-content {
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    .intro-content h3 {
+      margin: 0.24in 0 0.08in;
+      color: #31516c;
+      font-size: 13pt;
+    }
+
+    .intro-content ul,
+    .intro-content ol {
+      margin: 0.05in 0 0.14in;
+      padding-left: 0.28in;
+    }
+
+    .note {
+      margin-top: 0.14in;
+      padding: 0.12in;
+      border: 1px solid #d5bd98;
+      background: #fff8eb;
+      color: #5c4d38;
+      font-size: 9pt;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.12in;
+      padding-top: 0.06in;
+      border-top: 1px solid #d8dee5;
+      color: #7a8490;
+      font-size: 8pt;
+    }
+
+    @media screen {
+      body {
+        padding: 24px;
+        background: #e8ebef;
+      }
+
+      .page {
+        width: 7.5in;
+        margin: 0 auto 24px;
+        padding: 0.5in;
+        background: white;
+        box-shadow: 0 2px 12px #0002;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <p class="eyebrow">CIT-384 Project 3 | DevTools evidence guide</p>
+    <h1>Chrome DevTools</h1>
+    <p class="subtitle">Implementation guide and screenshot checklist</p>
+    <hr class="rule">
+    <div class="intro-content">
+      <p>This evidence guide places the supplied screenshots in their matching sections. Screenshots 13.1 and 13.2 are stacked together, in order, in the reproduce-the-bug section.</p>
+
+      <h3>Project features already present</h3>
+      <ul>
+        <li>Console output: info/log, warning, error, table, group, and CSS-styled <code>%c</code> message.</li>
+        <li>Browser diagnostics: missing-image 404, deliberate TypeError, and long-running click handler.</li>
+        <li>Filtering examples: severity, text, regular expression, message source, and user messages.</li>
+        <li>Debugging workflow: reproduce the weight bug, pause at a breakpoint, inspect values, fix, and verify.</li>
+      </ul>
+
+      <h3>How to use this template</h3>
+      <ol>
+        <li>Serve the project locally and open it in a Chromium browser with DevTools open (F12).</li>
+        <li>Take each requested capture with the relevant Console, Network, Performance, or Sources panel visible.</li>
+        <li>Keep the project page and relevant DevTools output in the frame when capturing.</li>
+        <li>Review the notes under screenshots 14 and 15; those captures may need retaking to show the Play breakpoint and expanded Scope value.</li>
+      </ol>
+
+      <p><strong>Console examples:</strong> reload to generate the console method examples. Use the Console level selector, filter input, source URL filters, or Console sidebar to demonstrate each filter. Click a pet action for a <code>[User action]</code> message. Open <strong>DevTools practice triggers</strong> for the 404, TypeError, and violation.</p>
+      <p><strong>Debugging exercise:</strong> in a local copy, temporarily change the weight update in <code>clickedPlayButton()</code> from <code>-= 1</code> to <code>+= 1</code>, reproduce the bad result, set a breakpoint, inspect state, then restore <code>-= 1</code> and verify the weight decreases.</p>
+      <p class="note"><strong>Browser note:</strong> this session used Opera DevTools (Chromium-based) after approval because Chrome was not available in the app list. If the assignment strictly requires Google Chrome, take the final captures in Chrome instead.</p>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>1 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">1. Console message logging</p>
+    <h2>Console method examples</h2>
+    <p class="subtitle">One capture can show all required console methods when the group and table are expanded.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 01 - Console API and startup output</h3>
+        <p>This capture shows the Console API object and some startup output. The level captures 05-07 show the Info, Warning, and Error messages; screenshot 19 shows the table, group, and styled output.</p>
+        <p class="capture">Capture: reload the page and keep the Console panel visible.</p>
+        <img class="screenshot" src="Screenshot_1.png" alt="Console API object and startup output">
+        <p class="filename">Source file: Screenshot_1.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>2 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">2. Browser-generated messages</p>
+    <h2>Network error, TypeError, and violation</h2>
+    <p class="subtitle">Capture each triggered browser diagnostic separately so the message and source are legible.</p>
+    <hr class="rule">
+    <div class="cards three">
+      <article class="card">
+        <h3>Screenshot 02 - 404 network error</h3>
+        <p>Show the browser/network error for <code>images/missing-devtools-demo.png</code> with a 404 (Not Found) response.</p>
+        <p class="capture">Capture: click <strong>Request missing image</strong>; show the Console or Network request.</p>
+        <img class="screenshot" src="Screenshot_2.png" alt="404 missing-image request in the Console">
+        <p class="filename">Source file: Screenshot_2.png</p>
+      </article>
+      <article class="card">
+        <h3>Screenshot 03 - TypeError</h3>
+        <p>Show the uncaught TypeError from reading <code>name</code> on undefined, with the <code>script.js</code> source line visible.</p>
+        <p class="capture">Capture: click <strong>Trigger TypeError</strong>; keep the error and source link in view.</p>
+        <img class="screenshot" src="Screenshot_3.png" alt="Uncaught TypeError in the Console">
+        <p class="filename">Source file: Screenshot_3.png</p>
+      </article>
+      <article class="card">
+        <h3>Screenshot 04 - Violation</h3>
+        <p>Show the long-handler/performance warning or recorded long task caused by the deliberate busy loop.</p>
+        <p class="capture">Capture: click <strong>Trigger long-handler violation</strong>; use Console or Performance.</p>
+        <img class="screenshot" src="Screenshot_4.png" alt="Long click-handler violation">
+        <p class="filename">Source file: Screenshot_4.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>3 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">3. Console filtering - log level</p>
+    <h2>Filter by Info</h2>
+    <p class="subtitle">The Console level selector is set to Info.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 05 - Info level</h3>
+        <p>Show Info-level output such as “Maximus is ready for a visit.”</p>
+        <p class="capture">Capture: select <strong>Info</strong> in All levels; leave text filtering empty.</p>
+        <img class="screenshot" src="Screenshot_5.png" alt="Console filtered to Info level">
+        <p class="filename">Source file: Screenshot_5.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>4 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">3. Console filtering - log level</p>
+    <h2>Filter by Warnings</h2>
+    <p class="subtitle">The Console level selector is set to Warnings.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 06 - Warnings level</h3>
+        <p>Show “Demo warning: Maximus may need more exercise.”</p>
+        <p class="capture">Capture: select <strong>Warnings</strong>; show the selector and matching warning.</p>
+        <img class="screenshot" src="Screenshot_6.png" alt="Console filtered to Warnings level">
+        <p class="filename">Source file: Screenshot_6.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>5 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">3. Console filtering - log level</p>
+    <h2>Filter by Errors</h2>
+    <p class="subtitle">The Console level selector is set to Errors.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 07 - Errors level</h3>
+        <p>Show the <code>console.error()</code> demo or the triggered TypeError.</p>
+        <p class="capture">Capture: select <strong>Errors</strong>; show the selector and matching error.</p>
+        <img class="screenshot" src="Screenshot_7.png" alt="Console filtered to Errors level">
+        <p class="filename">Source file: Screenshot_7.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>6 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">3. Console filtering - text and regex</p>
+    <h2>Filter by text and regular expression</h2>
+    <p class="subtitle">Show the Console filter input and the remaining matching messages.</p>
+    <hr class="rule">
+    <div class="cards two">
+      <article class="card">
+        <h3>Screenshot 08 - Text keyword</h3>
+        <p>Show a keyword search filtering messages by their text.</p>
+        <p class="capture">Capture: enter <code>Maximus</code> in the filter field and show matching results.</p>
+        <img class="screenshot" src="Screenshot_8.png" alt="Console filtered by Maximus text">
+        <p class="filename">Source file: Screenshot_8.png</p>
+      </article>
+      <article class="card">
+        <h3>Screenshot 09 - Regular expression</h3>
+        <p>Show a slash-delimited regular expression filtering message patterns.</p>
+        <p class="capture">Capture: enter <code>/Maximus|User action/</code> and show matches.</p>
+        <img class="screenshot" src="Screenshot_9.png" alt="Console filtered by regular expression">
+        <p class="filename">Source file: Screenshot_9.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>7 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">3. Console filtering - source and user messages</p>
+    <h2>Filter project-script source</h2>
+    <p class="subtitle">Show only messages attributed to script.js.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 10 - User/script source</h3>
+        <p>Show <code>script.js</code> output, including a <code>[User action]</code> message after a pet button click.</p>
+        <p class="capture">Capture: click a pet action; filter by <code>url:script.js</code> or User messages.</p>
+        <img class="screenshot" src="Screenshot_10.png" alt="Console filtered to script.js messages">
+        <p class="filename">Source file: Screenshot_10.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>8 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">3. Console filtering - source and user messages</p>
+    <h2>Filter browser/network source</h2>
+    <p class="subtitle">Isolate the missing-image network errors.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 11 - Browser/network source</h3>
+        <p>Show the missing-image 404 attributed to its image URL rather than <code>script.js</code>.</p>
+        <p class="capture">Capture: trigger the missing request; filter by <code>url:missing-devtools-demo.png</code>.</p>
+        <img class="screenshot" src="Screenshot_11.png" alt="Console filtered to browser network errors">
+        <p class="filename">Source file: Screenshot_11.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>9 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">3. Console filtering - source and user messages</p>
+    <h2>Filter user messages</h2>
+    <p class="subtitle">Show the User messages category, or only [User action] entries.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 12 - User messages</h3>
+        <p>Show the User messages category, or only <code>[User action]</code> entries if that category is unavailable.</p>
+        <p class="capture">Capture: select User messages in Console sidebar; click a pet action if needed.</p>
+        <img class="screenshot" src="Screenshot_12.png" alt="Console filtered to user-action messages">
+        <p class="filename">Source file: Screenshot_12.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>10 / 16</span></footer>
+  </section>
+
+  <section class="page tall-pair">
+    <p class="eyebrow">4. JavaScript debugging - reproduce the bug</p>
+    <h2>Reproduce the incorrect weight increase</h2>
+    <p class="subtitle">The two captures show the starting state first, then Play after the intentional code change.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 13.1 and 13.2 - Before and after Play</h3>
+        <p>Screenshot 13.1 shows the starting weight. Screenshot 13.2 shows Play incorrectly increasing the weight after changing <code>-= 1</code> to <code>+= 1</code>.</p>
+        <p class="capture">The images are stacked in order: starting state, then reproduced bug.</p>
+        <div class="dual-evidence">
+          <figure>
+            <figcaption>Screenshot 13.1 - Starting state</figcaption>
+            <img src="Screenshot_13.1.png" alt="Starting pet weight before reproducing the bug">
+          </figure>
+          <figure>
+            <figcaption>Screenshot 13.2 - Play increases weight incorrectly</figcaption>
+            <img src="Screenshot_13.2.png" alt="Pet weight increased after clicking Play with the intentional bug">
+          </figure>
+        </div>
+        <p class="filename">Source files: Screenshot_13.1.png and Screenshot_13.2.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>11 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">4. JavaScript debugging - Sources breakpoint</p>
+    <h2>Set a line-of-code breakpoint</h2>
+    <p class="subtitle">Use the local project source in DevTools Sources.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 14 - Sources breakpoint</h3>
+        <p>This capture shows a breakpoint set in <code>script.js</code>. For the Play-weight debugging exercise, the breakpoint should be on the weight update inside <code>clickedPlayButton()</code>.</p>
+        <p class="capture">Retake if needed: the supplied image appears to mark the Treat handler rather than the Play line.</p>
+        <img class="screenshot" src="Screenshot_14.png" alt="Sources panel with a breakpoint set in script.js">
+        <p class="filename">Source file: Screenshot_14.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>12 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">4. JavaScript debugging - inspect state</p>
+    <h2>Inspect Scope</h2>
+    <p class="subtitle">Pause at the breakpoint and inspect the current state.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 15 - Scope pane</h3>
+        <p>This capture shows execution paused at the Play weight update. The Scope pane is visible, but Global is collapsed.</p>
+        <p class="capture">Retake if needed: expand Global to show <code>pet_info.weight</code> and its current value.</p>
+        <img class="screenshot" src="Screenshot_15.png" alt="Paused at Play weight update with Scope pane">
+        <p class="filename">Source file: Screenshot_15.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>13 / 16</span></footer>
+  </section>
+
+  <section class="page image-page">
+    <p class="eyebrow">4. JavaScript debugging - inspect state</p>
+    <h2>Inspect Watch expression</h2>
+    <p class="subtitle">Show pet_info.weight evaluated while execution is paused.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 16 - Watch expression</h3>
+        <p>Show <code>pet_info.weight</code> in Watch with its evaluated value while paused.</p>
+        <p class="capture">Capture: add the expression and keep the current value in view.</p>
+        <img class="screenshot" src="Screenshot_16.png" alt="Watch expression for pet_info.weight while paused">
+        <p class="filename">Source file: Screenshot_16.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>14 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">4. JavaScript debugging - inspect state</p>
+    <h2>Inspect Console drawer</h2>
+    <p class="subtitle">Evaluate pet_info.weight in the Console while paused.</p>
+    <hr class="rule">
+    <div class="cards one">
+      <article class="card">
+        <h3>Screenshot 17 - Console drawer</h3>
+        <p>Show the Console drawer open during the pause and the result of evaluating <code>pet_info.weight</code>.</p>
+        <p class="capture">Capture: evaluate the expression while paused and show the result.</p>
+        <img class="screenshot" src="Screenshot_17.png" alt="Console drawer evaluating pet_info.weight while paused">
+        <p class="filename">Source file: Screenshot_17.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>15 / 16</span></footer>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">4. JavaScript debugging - fix and verify</p>
+    <h2>Apply the fix and verify behavior</h2>
+    <p class="subtitle">Finish with the corrected source and the expected result visible in the page.</p>
+    <hr class="rule">
+    <div class="cards two">
+      <article class="card">
+        <h3>Screenshot 18 - Apply the fix</h3>
+        <p>Show the Sources editor changed back to <code>pet_info.weight -= 1</code> and saved.</p>
+        <p class="capture">Capture: replace <code>+= 1</code> with <code>-= 1</code>; show the corrected line.</p>
+        <img class="screenshot" src="Screenshot_18.png" alt="Corrected Play weight update in script.js">
+        <p class="filename">Source file: Screenshot_18.png</p>
+      </article>
+      <article class="card">
+        <h3>Screenshot 19 - Verify behavior</h3>
+        <p>Show the displayed weight decreasing by one after clicking Play with the fix.</p>
+        <p class="capture">Capture: click Play and show the corrected weight and page state.</p>
+        <img class="screenshot" src="Screenshot_19.png" alt="Pet status and Play result after the fix">
+        <p class="filename">Source file: Screenshot_19.png</p>
+      </article>
+    </div>
+    <footer><span>DevTools evidence and capture notes.</span><span>16 / 16</span></footer>
+  </section>
+</body>
+</html>

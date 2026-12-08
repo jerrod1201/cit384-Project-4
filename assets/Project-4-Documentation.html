@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CIT-384 Project 4 - Chrome DevTools Evidence</title>
+  <style>
+    @page { size: letter; margin: 0.5in; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #29364a; font: 10pt Arial, Helvetica, sans-serif; }
+    .page { min-height: 9.8in; padding: 0.05in; page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    h1 { margin: 0 0 0.12in; color: #26364b; font-size: 24pt; }
+    h2 { margin: 0 0 0.1in; color: #26364b; font-size: 17pt; }
+    h3 { margin: 0 0 0.08in; color: #31516c; font-size: 11pt; }
+    p { margin: 0 0 0.08in; line-height: 1.35; }
+    .eyebrow { margin: 0 0 0.18in; color: #52657b; font-size: 8pt; font-weight: bold; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rule { border: 0; border-top: 1px solid #c8d0d8; margin: 0 0 0.16in; }
+    .card { margin-bottom: 0.14in; padding: 0.14in; border: 1px solid #c3ccd5; border-radius: 6px; background: #fbfcfd; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.12in; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .capture { min-height: 2.8in; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed #9ba8b5; background: #fff; }
+    .capture.small { min-height: 2in; }
+    .capture img { display: block; max-width: 100%; max-height: 5.8in; object-fit: contain; }
+    .label { color: #526071; font-size: 8pt; }
+    .answer { margin-top: 0.08in; padding: 0.08in; border-left: 3px solid #31516c; background: #eef3f7; }
+    code { font-family: Consolas, monospace; }
+    a { color: #31516c; }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <p class="eyebrow">CIT-384 | Project 4</p>
+    <h1>Chrome DevTools Evidence</h1>
+    <hr class="rule">
+    <div class="card">
+      <h3>Submission links</h3>
+      <p><strong>GitHub Pages:</strong> <a href="https://jerrod1201.github.io/cit384-Project-4/">https://jerrod1201.github.io/cit384-Project-4/</a></p>
+      <p><strong>GitHub repository:</strong> <a href="https://github.com/jerrod1201/cit384-Project-4">https://github.com/jerrod1201/cit384-Project-4</a></p>
+    </div>
+    <div class="card">
+      <h3>Student evidence</h3>
+      <p>Name: Jerrod Danyi-Robles</p>
+      <p>Submission date: 12/8/2026</p>
+      <p>This document collects the labeled screenshots and observations for Steps 1A through 3B.</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Steps 1A-1B: Network and JSON</h2>
+    <div class="card">
+      <h3>1A - Blocked demo stylesheet</h3>
+      <div class="capture"><img src="%23A-1.png" alt="Network log with main.css blocked"></div>
+      <p class="label">The <code>main.css</code> request is blocked and shown in red in the Network log.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1B - Live page with data.json response</h3>
+        <div class="capture small"><img src="%23B-1.png" alt="Live page and data.json Preview"></div>
+        <p class="label">The live GitHub Pages URL is open and the selected <code>data.json</code> response is visible in Preview.</p>
+      </div>
+      <div class="card">
+        <h3>1B - Fetch and Load data code</h3>
+        <div class="capture small"><img src="%23B-2.png" alt="JavaScript Fetch and event-listener code"></div>
+        <p class="label">The screenshot shows the button listeners and the Fetch request for <code>data.json</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Steps 1C-1D: Initiator, headers, and timing</h2>
+    <div class="grid three">
+      <div class="card">
+        <h3>1C - data.json request headers</h3>
+        <div class="capture small"><img src="%23C-1.png" alt="data.json request and response headers"></div>
+        <p class="label">The selected request is <code>data.json</code>; the response is <code>200 OK</code> from disk cache.</p>
+      </div>
+      <div class="card">
+        <h3>1C - Fetch initiator source</h3>
+        <div class="capture small"><img src="%23C-2.png" alt="script.js Fetch initiator source"></div>
+        <p class="label">The source view shows the code that fetches <code>data.json</code>.</p>
+      </div>
+      <div class="card">
+        <h3>1C - Sources exception view</h3>
+        <div class="capture small"><img src="%23C-3.png" alt="Sources panel paused on a cross-origin frame exception"></div>
+        <p class="label">The Sources panel is paused on a cross-origin frame exception.</p>
+      </div>
+    </div>
+    <p class="answer">Other domain observed: <strong>code.jquery.com</strong>, which serves <code>jquery-2.2.1.min.js</code>.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1D - Response and cache headers</h3>
+        <div class="capture small"><img src="%23D-1.png" alt="GitHub response headers"></div>
+        <p class="label">The response identifies <code>GitHub.com</code> as the server and <code>1.1 varnish</code> in the Via header.</p>
+      </div>
+      <div class="card">
+        <h3>1D - GitHub edge cache headers</h3>
+        <div class="capture small"><img src="%23D-2.png" alt="GitHub edge and cache response headers"></div>
+        <p class="label">The response includes GitHub edge/cache headers, including <code>X-Github-Edge-Region</code>.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>1D - data.json Timing</h3>
+        <div class="capture small"><img src="%23D-3.png" alt="data.json Timing tab"></div>
+        <p class="label">The displayed total request time is about 18.95 ms.</p>
+      </div>
+      <div class="card">
+        <h3>1D - CSS Timing</h3>
+        <div class="capture small"><img src="%23D-4.png" alt="style.css Timing tab"></div>
+        <p class="label">No new DNS or connection setup appears for this CSS request.</p>
+      </div>
+    </div>
+    <p class="answer">Serving company/CDN: GitHub Pages, served by GitHub (<code>Server: GitHub.com</code>; <code>Via: 1.1 varnish</code>).</p>
+    <p class="answer">Protocol: HTTPS over TLS (the URL uses HTTPS and port 443); the supplied captures do not identify whether the HTTP version is HTTP/2 or HTTP/3.</p>
+    <p class="answer">CSS timing: the browser reuses its existing connection to the same origin, so it does not need another DNS lookup or initial connection.</p>
+  </section>
+
+  <section class="page">
+    <h2>Steps 1E-1F: Throttling, search, and filters</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1E - No throttling</h3>
+        <div class="capture small"><img src="%23E-1.png" alt="Network timing without throttling"></div>
+        <p class="label">Network timing with throttling disabled.</p>
+      </div>
+      <div class="card">
+        <h3>1E - 3G throttling</h3>
+        <div class="capture small"><img src="%23E-2.png" alt="Network timing with 3G throttling"></div>
+        <p class="label">The selected HTML document takes about 2.04 seconds in the displayed 3G timing.</p>
+      </div>
+    </div>
+    <p class="answer">Longest file on 3G in the captured timing: the HTML document, at about 2.04 seconds.</p>
+    <div class="grid three">
+      <div class="card">
+        <h3>1F - Cache-Control search</h3>
+        <div class="capture small"><img src="%23F-1.png" alt="Cache-Control search result"></div>
+        <p class="label"><code>data.json</code> has <code>cache-control: max-age=600</code>.</p>
+      </div>
+      <div class="card">
+        <h3>1F - data.json search</h3>
+        <div class="capture small"><img src="%23F-2.png" alt="Search results for data.json"></div>
+        <p class="label">DevTools Search locates the <code>data.json</code> request.</p>
+      </div>
+      <div class="card">
+        <h3>1F - Negative Network filter</h3>
+        <div class="capture small"><img src="%23F-3.png" alt="Negative Network filter excluding style.css"></div>
+        <p class="label">The <code>-style.css</code> filter hides the stylesheet request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Step 1G: Request blocking</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1G - CSS blocked</h3>
+        <div class="capture"><img src="%23G-1.png" alt="style.css blocked using Request conditions"></div>
+        <p class="label">The Request conditions panel blocks the project's stylesheet.</p>
+      </div>
+      <div class="card">
+        <h3>1G - data.json blocked</h3>
+        <div class="capture"><img src="%23G-2.png" alt="data.json blocked using Request conditions"></div>
+        <p class="label">The Request conditions panel blocks the <code>data.json</code> request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Steps 2A-2B: Device mode and responsive layout</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>2A-2B - Device mode at 320px</h3>
+        <div class="capture"><img src="%232A%20%26%20B-1.png" alt="320 pixel responsive device mode"></div>
+        <p class="label">Device mode is set to a 320px viewport. The pet card remains side by side and the status content is clipped.</p>
+      </div>
+      <div class="card">
+        <h3>2B - 768px viewport</h3>
+        <div class="capture"><img src="%232B-2.png" alt="Responsive layout at 768 pixels"></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>2B - 1024px viewport</h3>
+        <div class="capture"><img src="%232B-3.png" alt="Responsive layout at 1024 pixels"></div>
+      </div>
+      <div class="card">
+        <h3>2B - Rotated landscape viewport</h3>
+        <div class="capture"><img src="%232B-4%20rotated.png" alt="Responsive layout in rotated landscape mode"></div>
+      </div>
+    </div>
+    <p class="answer">Biggest phone problem: at 320px the image and dashboard stay side by side, squeezing and clipping the status text and controls.</p>
+  </section>
+
+  <section class="page">
+    <h2>Step 2C: Responsive fix</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>2C - 320px before fix</h3>
+        <div class="capture"><img src="Project-4-320-validation.png" alt="320 pixel layout before the responsive fix"></div>
+      </div>
+      <div class="card">
+        <h3>2C - 320px after fix</h3>
+        <div class="capture"><img src="%232C-1.png" alt="320 pixel layout after the responsive fix"></div>
+      </div>
+    </div>
+    <p class="answer">Change that made the biggest difference: at the mobile breakpoint, the pet card switches to a column layout and its image and dashboard use the available width.</p>
+  </section>
+
+  <section class="page">
+    <h2>Step 3A: Lighthouse report</h2>
+    <div class="card">
+      <h3>3A - Lighthouse scores</h3>
+      <div class="capture"><img src="%233A-1.png" alt="Lighthouse scores: Performance 99, Accessibility 94, Best Practices 96, SEO 100"></div>
+      <p class="label">Performance 99, Accessibility 94, Best Practices 96, SEO 100.</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Step 3B: Lighthouse issues</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Issue 1 - Render-blocking requests</h3>
+        <div class="capture small"><img src="%233A-2.png" alt="Lighthouse render-blocking requests audit"></div>
+        <p class="label">Lighthouse estimates 760 ms of potential savings and lists <code>style.css</code> and the jQuery CDN request.</p>
+        <p class="answer">Problem and fix: the synchronous jQuery CDN request blocks rendering (29.3 KiB, about 920 ms). Add <code>defer</code> to its script tag and optimize render-blocking CSS to reduce the delay; this documents a suggested fix, not a verified code change.</p>
+      </div>
+      <div class="card">
+        <h3>Issue 2 - Layout shift culprits</h3>
+        <div class="capture small"><img src="%233A-3.png" alt="Lighthouse layout shift culprits audit"></div>
+        <p class="label">The audit reports a layout shift score of 0.251 for the dashboard and flags the pet image as unsized.</p>
+        <p class="answer">Problem and fix: the unsized pet image contributes to content shifting as the page loads. Add explicit width and height attributes, or reserve its aspect ratio in CSS, so the browser allocates space before the image loads.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Issue 3 - LCP request discovery</h3>
+      <div class="capture"><img src="%233A-4.png" alt="Lighthouse LCP request discovery audit"></div>
+      <p class="label">The audit recommends applying <code>fetchpriority="high"</code> to the LCP image; it is already discoverable in the initial document and is not lazy-loaded.</p>
+      <p class="answer">Problem and fix: the largest-contentful-paint image lacks high request priority. Add <code>fetchpriority="high"</code> to the pet image element so the browser prioritizes fetching it.</p>
+    </div>
+  </section>
+</body>
+</html>
